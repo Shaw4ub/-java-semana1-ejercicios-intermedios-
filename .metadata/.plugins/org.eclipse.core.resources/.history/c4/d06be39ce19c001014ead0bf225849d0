@@ -1,0 +1,61 @@
+package EjercicioCajero;
+
+import java.util.Scanner;
+public class CajeroAutomatico {
+	
+	public static void main (String[] args) {
+		Scanner entrada = new Scanner(System.in);
+		
+		double saldo = 500.00;
+		int opcion;
+		
+		do {
+			
+			System.out.println("=====================");
+			System.out.println("--Cajero automatico--");
+			System.out.println("=====================");
+			System.out.println("1. Consultar Saldo");
+			System.out.println("2. Depositar");
+			System.out.println("3. Retirar");
+			System.out.println("4. Salir");
+			System.out.println("=====================");
+			System.out.println("Selecciona una opcion: ");
+			opcion = entrada.nextInt();
+			
+			switch (opcion) {
+				case 1:
+					System.out.printf("Saldo actual: %.2f%n:", saldo);
+					break;
+				case 2:
+					System.out.print("Ingrese la cantidad a depositar: $");
+					double deposito = entrada.nextDouble();
+					if (deposito > 0) {
+						saldo += deposito;
+						System.out.printf("Deposito exitoso. Nuevo saldo: %.2f%n:", saldo);
+					}else {
+						System.out.println("Cantidad invalida");
+					}
+					break;
+				case 3:
+					System.out.print("Ingrese la cantidad a retirar: $");
+					double retiro = entrada.nextDouble();
+					if (retiro > 0 && retiro <= saldo) {
+						saldo -= retiro;
+						System.out.printf("Retiro exitoso. Nuevo saldo: %.2f%n:", saldo);
+					}else {
+						System.out.println("Fondos insuficientes");
+					}
+					break;
+				case 4:
+					System.out.println("Gracias por usar nuestro servicio");
+					System.out.println("Saliendo...");
+					break;
+				default:
+					System.out.println("Opncion invalida. Intenta de nuevo");
+					
+			}
+			System.out.println("");
+			
+		} while (opcion !=4);
+	}
+}
